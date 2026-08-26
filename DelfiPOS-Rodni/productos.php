@@ -1,11 +1,7 @@
 <?php
 
-session_start();
-
-if (!isset($_SESSION["id_usuario"])) {
-    header("Location: index.php");
-    exit();
-}
+require_once __DIR__ . '/Configuracion/autenticacion.php';
+requerir_autenticacion();
 
 ?>
 
@@ -240,7 +236,7 @@ if (!isset($_SESSION["id_usuario"])) {
 
                         <strong>
 
-                            <?php echo $_SESSION["nombre"]; ?>
+                            <?php echo escapar_html($_SESSION["nombre"] ?? 'Usuario'); ?>
 
                         </strong>
 
@@ -1404,49 +1400,47 @@ botonesEditar.forEach(function (boton) {
 });
 
 // =========================================
-// MENÚ EXPORTAR
+// EXPORTAR PRODUCTOS
 // =========================================
 
 const btnExportar = document.getElementById("btnExportar");
 const menuExportar = document.getElementById("menuExportar");
+const exportarCSV = document.getElementById("exportarCSV");
 
 btnExportar.addEventListener("click", function (e) {
-
     e.stopPropagation();
-
     menuExportar.classList.toggle("mostrar");
-
 });
-
-document.addEventListener("click", function () {
-
-    menuExportar.classList.remove("mostrar");
-
-});
-
-
-// ABRIR / CERRAR MENÚ
-
-btnExportar.addEventListener("click", function () {
-
-    menuExportar.classList.toggle("mostrar");
-
-});
-
-
-// CERRAR AL HACER CLICK AFUERA
 
 document.addEventListener("click", function (e) {
-
-    if (
-        !btnExportar.contains(e.target) &&
-        !menuExportar.contains(e.target)
-    ) {
-
+    if (!btnExportar.contains(e.target) && !menuExportar.contains(e.target)) {
         menuExportar.classList.remove("mostrar");
-
     }
+});
 
+exportarCSV.addEventListener("click", function () {
+    const tabla = document.querySelector(".tabla-container table");
+    const filas = [];
+
+    tabla.querySelectorAll("thead tr, tbody tr").forEach(function (fila) {
+        if (fila.style.display === "none") {
+            return;
+        }
+
+        const celdas = Array.from(fila.querySelectorAll("th, td"));
+        filas.push(celdas.slice(0, 7).map(function (celda) {
+            const texto = celda.textContent.replace(/\s+/g, " ").trim().replace(/"/g, '""');
+            return /^[=+\-@]/.test(texto) ? `"'${texto}"` : `"${texto}"`;
+        }).join(","));
+    });
+
+    const archivo = new Blob(["\uFEFF" + filas.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const enlace = document.createElement("a");
+    enlace.href = URL.createObjectURL(archivo);
+    enlace.download = "productos.csv";
+    enlace.click();
+    URL.revokeObjectURL(enlace.href);
+    menuExportar.classList.remove("mostrar");
 });
 
 </script>

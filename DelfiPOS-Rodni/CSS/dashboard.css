@@ -9,9 +9,9 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f8f9fa;
-    color: #1f2937;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #f8fafc;
+    color: #172033;
 }
 
 
@@ -33,7 +33,7 @@ body {
     width: 250px;
     min-height: 100vh;
 
-    background-color: #8e1b1b;
+    background-color: #172033;
 
     color: white;
 
@@ -131,7 +131,7 @@ body {
 /* ELEMENTO ACTIVO */
 
 .sidebar nav a.activo {
-    background-color: #e53935;
+    background-color: #b42318;
 
     font-weight: bold;
 }
@@ -163,7 +163,7 @@ body {
 
     min-height: 100vh;
 
-    background-color: #f8f9fa;
+    background-color: #f8fafc;
 }
 
 
@@ -297,7 +297,7 @@ body {
    ========================================= */
 
 .dashboard {
-    padding: 30px;
+    padding: 32px;
 }
 
 .dashboard h2 {
@@ -1235,10 +1235,53 @@ body {
 
 }
 
+.encabezado-dashboard {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.btn-exportar-dashboard {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 14px;
+    background: #172033;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-exportar-dashboard:hover {
+    background: #303b4d;
+}
+
+.tarjeta,
+.grafico-card,
+.panel-dashboard {
+    border-color: #e4e7ec;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.menu-btn:focus-visible,
+.btn-exportar-dashboard:focus-visible {
+    outline: 3px solid rgba(180, 35, 24, 0.25);
+    outline-offset: 2px;
+}
+
 
 /* RESPONSIVE */
 
 @media (max-width: 800px) {
+
+    .encabezado-dashboard {
+        align-items: stretch;
+        flex-direction: column;
+    }
 
     .actividad-contenido {
 

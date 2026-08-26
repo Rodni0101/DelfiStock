@@ -1,11 +1,7 @@
 <?php
 
-session_start();
-
-if (!isset($_SESSION["id_usuario"])) {
-    header("Location: index.php");
-    exit();
-}
+require_once __DIR__ . '/Configuracion/autenticacion.php';
+requerir_autenticacion();
 
 ?>
 
@@ -163,7 +159,7 @@ if (!isset($_SESSION["id_usuario"])) {
                     <div>
 
                         <strong>
-                            <?php echo $_SESSION["nombre"]; ?>
+                            <?php echo escapar_html($_SESSION["nombre"] ?? 'Usuario'); ?>
                         </strong>
 
                         <small>
@@ -183,11 +179,16 @@ if (!isset($_SESSION["id_usuario"])) {
 
         <section class="dashboard">
 
-    <h2>Dashboard</h2>
-
-    <p class="subtitulo">
-        Resumen general de la tienda
-    </p>
+    <div class="encabezado-dashboard">
+        <div>
+            <h2>Dashboard</h2>
+            <p class="subtitulo">Resumen general de la tienda</p>
+        </div>
+        <button type="button" class="btn-exportar-dashboard" id="exportarDashboard">
+            <i class="bi bi-download"></i>
+            Exportar resumen
+        </button>
+    </div>
 
 
     <!-- ================================
@@ -739,6 +740,35 @@ if (!isset($_SESSION["id_usuario"])) {
 </div>
 
 <script>
+
+    const botonExportarDashboard = document.getElementById('exportarDashboard');
+
+    botonExportarDashboard.addEventListener('click', function () {
+        const filas = [['Indicador', 'Valor']];
+
+        document.querySelectorAll('.tarjetas .tarjeta').forEach(function (tarjeta) {
+            const indicador = tarjeta.querySelector('h3')?.textContent.trim();
+            const valor = tarjeta.querySelector('.informacion > p')?.textContent.trim();
+
+            if (indicador && valor) {
+                filas.push([indicador, valor]);
+            }
+        });
+
+        const escaparCsv = function (valor) {
+            const texto = String(valor).replace(/"/g, '""');
+            return /^[=+\-@]/.test(texto) ? `"'${texto}"` : `"${texto}"`;
+        };
+        const contenido = '\uFEFF' + filas.map(function (fila) {
+            return fila.map(escaparCsv).join(',');
+        }).join('\r\n');
+        const archivo = new Blob([contenido], { type: 'text/csv;charset=utf-8;' });
+        const enlace = document.createElement('a');
+        enlace.href = URL.createObjectURL(archivo);
+        enlace.download = 'resumen-dashboard.csv';
+        enlace.click();
+        URL.revokeObjectURL(enlace.href);
+    });
 
     /* =================================
        GRÁFICO DE VENTAS
