@@ -11,7 +11,13 @@ final class CorreoYaRegistradoException extends RuntimeException
 function modo_usuarios(): string
 {
     cargar_entorno_local();
-    $modo = strtolower((string) (getenv('APP_STORAGE') ?: 'mysql'));
+    // En desarrollo se puede trabajar sin MySQL. Producción debe declarar
+    // explícitamente APP_STORAGE=mysql para evitar depender de un servicio
+    // que quizá no esté instalado en el entorno local.
+    $modoConfigurado = getenv('APP_STORAGE');
+    $modo = strtolower((string) ($modoConfigurado !== false && $modoConfigurado !== ''
+        ? $modoConfigurado
+        : (getenv('APP_ENV') === 'production' ? 'mysql' : 'file')));
 
     if (!in_array($modo, ['mysql', 'file'], true)) {
         throw new RuntimeException('APP_STORAGE debe ser mysql o file.');
@@ -51,7 +57,11 @@ function usuarios_locales(callable $operacion): mixed
         $resultado = $operacion($usuarios);
         rewind($archivo);
         ftruncate($archivo, 0);
-        fwrite($archivo, json_encode($usuarios, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+        $json = json_encode($usuarios, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
+        $bytes = fwrite($archivo, $json);
+        if ($bytes === false || $bytes !== strlen($json)) {
+            throw new RuntimeException('No fue posible guardar los usuarios. Verifica los permisos de storage/usuarios.json.');
+        }
         fflush($archivo);
 
         return $resultado;

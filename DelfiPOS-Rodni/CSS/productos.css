@@ -26,7 +26,10 @@ body {
 
 .sidebar {
     width: 250px;
+    height: 100vh;
     min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
     background: #172033;
     color: white;
     display: flex;
@@ -61,6 +64,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    flex: 1;
 }
 
 .sidebar nav a,
@@ -1207,4 +1211,112 @@ tbody tr:hover {
 
 .menu-exportar i {
     font-size: 17px;
+}
+
+/* Las vistas funcionales comparten la identidad visual del catálogo. */
+body > main.contenido { margin-left: 0; width: 100%; min-height: 100vh; }
+.mensaje-exito, .mensaje-error { margin: 0 0 18px; padding: 12px 16px; border-radius: 8px; font-weight: 600; }
+.mensaje-exito { background: #ecfdf3; color: #166534; border: 1px solid #86efac; }
+.mensaje-error { background: #fff1f1; color: #a11b1b; border: 1px solid #f5b5b5; }
+.form-producto { display: grid; gap: 14px; max-width: 720px; margin: 28px 0; padding: 22px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 8px 24px rgba(15,23,42,.06); }
+.form-producto input, .form-producto select, .herramientas input { width: 100%; padding: 12px 14px; border: 1px solid #d0d5dd; border-radius: 8px; font: inherit; }
+.form-producto button, .herramientas button { width: auto; padding: 11px 18px; border: 0; border-radius: 8px; background: #b42318; color: #fff; font-weight: 700; cursor: pointer; }
+.sidebar nav .nav-disabled { display: flex; align-items: center; gap: 14px; padding: 12px 13px; color: white; border-radius: 8px; font-size: 15px; }
+.nav-disabled { opacity: .55; cursor: not-allowed; }
+
+/* Sistema visual compartido DelfiPOS */
+:root {
+    --color-primary: #b42318;
+    --color-primary-dark: #8f1d15;
+    --color-secondary: #172033;
+    --color-background: #f5f7fb;
+    --color-surface: #ffffff;
+    --color-text: #172033;
+    --color-muted: #718096;
+    --color-border: #e5e7eb;
+    --color-success: #15803d;
+    --color-warning: #b45309;
+    --color-danger: #b42318;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, .05);
+    --shadow-md: 0 12px 30px rgba(15, 23, 42, .08);
+}
+
+body { background: var(--color-background); color: var(--color-text); }
+.barra-superior { box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 10; }
+.productos { max-width: 1600px; margin: 0 auto; }
+.encabezado-productos, .herramientas { gap: 16px; }
+.herramientas { background: var(--color-surface); padding: 14px; border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.herramientas input:focus, .form-producto input:focus, .form-producto select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(180,35,24,.12); }
+.tabla-container { border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); background: var(--color-surface); }
+table { width: 100%; border-collapse: collapse; }
+thead th { background: #f8fafc; color: #526071; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+tbody tr { transition: background .2s ease; }
+tbody tr:hover { background: #fff8f7; }
+td, th { border-bottom: 1px solid #edf0f4; }
+.acciones button, .acciones a, .form-producto button, .btn-nuevo, .herramientas button { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.acciones button:hover, .acciones a:hover, .form-producto button:hover, .btn-nuevo:hover, .herramientas button:hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(180,35,24,.18); }
+.estado { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; }
+.estado.activo { background: #ecfdf3; color: var(--color-success); }
+.estado.sin-stock { background: #fff1f1; color: var(--color-danger); }
+.cerrar { border: 0; }
+.cerrar button { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.sidebar nav .nav-disabled { display: flex; align-items: center; gap: 14px; padding: 12px 13px; color: white; border-radius: 8px; font-size: 15px; }
+.placeholder-imagen { display: grid; place-items: center; width: 55px; height: 55px; border-radius: 10px; background: #fff1f1; color: var(--color-primary); font-size: 22px; }
+.inventario-vista > p { margin: 14px 0; }
+.inventario-resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 22px 0; }
+.inventario-resumen article { display: flex; align-items: center; gap: 12px; padding: 17px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.inventario-resumen small, .form-titulo small { display: block; color: #748091; font-size: 12px; }
+.inventario-resumen strong { display: block; margin-top: 4px; color: #192231; font-size: 24px; }
+.resumen-icono { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #fff1f1; color: var(--color-primary); font-size: 20px; }
+.resumen-icono.verde { background: #ecfdf3; color: #138a52; } .resumen-icono.amarillo { background: #fff8e1; color: #b7791f; } .resumen-icono.rojo { background: #fff1f1; color: #c53030; }
+.inventario-tabla { overflow-x: auto; margin-bottom: 24px; }
+.inventario-tabla table { min-width: 720px; }
+.cantidad-stock { font-weight: 800; color: #202a38; }
+.estado.stock-bajo { background: #fff8e1; color: #9a6700; }
+.estado-vacio { padding: 30px !important; text-align: center; color: #768395; }
+.inventario-form { margin: 20px 0 30px; }
+.form-titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin-bottom: 15px; }
+.form-titulo h3, .subtitulo-seccion h3 { margin: 0; }
+.inventario-form-grid { display: grid; grid-template-columns: 1.4fr 1fr .7fr 1.5fr auto; gap: 12px; align-items: end; }
+.inventario-form-grid label { color: #526071; font-size: 12px; font-weight: 700; }
+.inventario-form-grid input, .inventario-form-grid select { display: block; width: 100%; margin-top: 6px; }
+.inventario-form-grid button { height: 43px; white-space: nowrap; }
+.aviso-inventario { display: flex; gap: 9px; align-items: center; margin: 20px 0 30px; padding: 14px 16px; color: #526071; background: #f8fafc; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.subtitulo-seccion { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 30px 0 14px; }
+.contador-registros { color: #748091; font-size: 13px; }
+.badge-movimiento { display: inline-block; padding: 5px 8px; border-radius: 999px; color: #526071; background: #eef2f7; font-size: 11px; font-weight: 800; }
+.badge-movimiento.entrada, .badge-movimiento.devolucion { color: #087443; background: #e9f9f0; }
+.badge-movimiento.salida { color: #a83232; background: #fff0f0; }
+.badge-movimiento.ajuste { color: #845b00; background: #fff7db; }
+.form-permisos { display: contents; }
+.form-permisos select { min-width: 130px; padding: 8px; border: 1px solid var(--color-border); border-radius: 8px; background: #fff; }
+.form-permisos button { padding: 8px 12px; border: 0; border-radius: 8px; background: var(--color-primary); color: #fff; font-weight: 700; cursor: pointer; }
+
+@media (max-width: 750px) {
+    .barra-superior { padding: 0 16px; }
+    .productos { padding: 18px 14px; }
+    .encabezado-productos { align-items: flex-start; flex-direction: column; }
+    .tabla-container { overflow-x: auto; }
+    table { min-width: 720px; }
+    .form-producto { padding: 16px; }
+    .inventario-resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .inventario-form-grid { grid-template-columns: 1fr; }
+    .form-titulo, .subtitulo-seccion { align-items: flex-start; flex-direction: column; }
+
+    .sidebar.menu-abierto {
+        width: 250px;
+        z-index: 30;
+        box-shadow: 12px 0 30px rgba(15, 23, 42, .22);
+    }
+
+    .sidebar.menu-abierto .logo span,
+    .sidebar.menu-abierto nav span,
+    .sidebar.menu-abierto .cerrar span {
+        display: inline;
+    }
+
+    .sidebar.menu-abierto nav .nav-disabled { display: flex; }
 }

@@ -1,0 +1,8 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/Configuracion/permisos.php';
+require_once __DIR__ . '/Configuracion/conexion.php';
+requerir_autenticacion();
+$uid = (int) $_SESSION['id_usuario']; $q = $conexion->prepare('SELECT id_pedido,nombre_entrega,direccion_entrega,total,estado,creado_en FROM pedidos WHERE id_usuario=? ORDER BY id_pedido DESC'); $q->bind_param('i', $uid); $q->execute(); $pedidos = $q->get_result()->fetch_all(MYSQLI_ASSOC); $q->close(); $conexion->close();
+function e(?string $v): string { return htmlspecialchars((string) $v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+?><!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mis pedidos | Tienda Los Delfines</title><link rel="stylesheet" href="CSS/tienda.css"></head><body><header class="tienda-header"><a class="marca" href="tienda.php">🐬 <strong>Tienda Los Delfines</strong></a><nav><a href="tienda.php">Catálogo</a><a href="carrito.php">Carrito</a></nav></header><main class="tienda-main"><h1>Mis pedidos</h1><?php if (isset($_GET['creado'])): ?><p class="exito">Pedido #<?= (int) $_GET['creado'] ?> creado correctamente.</p><?php endif; ?><?php if (!$pedidos): ?><p class="vacio">Todavía no tienes pedidos.</p><?php else: ?><section class="pedidos-lista"><?php foreach ($pedidos as $pedido): ?><article class="pedido"><div><h2>Pedido #<?= (int) $pedido['id_pedido'] ?></h2><p><?= e($pedido['creado_en']) ?> · <?= e($pedido['direccion_entrega']) ?></p></div><strong>$<?= number_format((float) $pedido['total'], 2, ',', '.') ?></strong><span><?= e($pedido['estado']) ?></span></article><?php endforeach; ?></section><?php endif; ?></main></body></html>

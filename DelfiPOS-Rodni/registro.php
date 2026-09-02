@@ -77,6 +77,7 @@ $googleConfigurado = google_oauth_configurado();
             <?php endif; ?>
 
             <p class="enlace-secundario">¿Ya tienes una cuenta? <a href="index.php">Iniciar sesión</a></p>
+            <p class="enlace-secundario"><a href="tienda.php">Ver catálogo de la tienda</a></p>
         </section>
     </main>
 </body>

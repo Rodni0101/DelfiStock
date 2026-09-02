@@ -100,6 +100,7 @@ $googleConfigurado = google_oauth_configurado();
             <?php endif; ?>
 
             <p class="enlace-secundario">¿Aún no tienes una cuenta? <a href="registro.php">Crear cuenta</a></p>
+            <p class="enlace-secundario"><a href="tienda.php">Ver catálogo de la tienda</a></p>
 
             <div class="seguridad">
                 🔒 DelfiPOS - Sistema de Gestión para Tiendas

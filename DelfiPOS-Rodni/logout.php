@@ -5,6 +5,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/Configuracion/autenticacion.php';
 
 iniciar_sesion_segura();
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !token_csrf_valido($_POST['csrf_token'] ?? null)) {
+    header('Location: index.php', true, 303);
+    exit;
+}
+
 $_SESSION = [];
 
 if (ini_get('session.use_cookies')) {

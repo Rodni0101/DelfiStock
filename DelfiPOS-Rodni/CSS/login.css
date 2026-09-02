@@ -201,6 +201,21 @@ button:hover {
     font-size: 13px;
 }
 
+:root {
+    --color-primary: #b42318;
+    --color-primary-dark: #8f1d15;
+    --color-secondary: #172033;
+    --color-border: #dfe4ec;
+    --color-muted: #667085;
+}
+
+.login-card { border: 1px solid rgba(255,255,255,.7); }
+.campo input { transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+.campo input:hover { background: #fcfcfd; }
+button, .boton-google { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+button:hover, .boton-google:hover { transform: translateY(-1px); box-shadow: 0 7px 16px rgba(15,23,42,.12); }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid rgba(180,35,24,.25); outline-offset: 2px; }
+
 @media (max-width: 480px) {
     .login-container { padding: 16px; }
     .login-card { padding: 30px 24px; }

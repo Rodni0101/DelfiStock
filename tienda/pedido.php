@@ -1,0 +1,6 @@
+<?php
+require 'config/app.php';$user=require_auth();$id=isset($_GET['id'])&&is_scalar($_GET['id'])?(int)$_GET['id']:0;$pdo=db();$order=false;$items=[];
+if($pdo){$s=$pdo->prepare('SELECT * FROM pedidos WHERE id=:id AND usuario_id=:user');$s->execute(['id'=>$id,'user'=>$user['id']]);$order=$s->fetch();if($order){$s=$pdo->prepare('SELECT * FROM pedido_items WHERE pedido_id=:id ORDER BY id');$s->execute(['id'=>$id]);$items=$s->fetchAll();}}
+$pageTitle=$order?'Pedido '.$order['numero']:'Pedido no encontrado';require 'includes/header.php';
+?>
+<section class="section"><div class="container"><?php if(!$order): ?><div class="empty"><h1>Pedido no encontrado</h1><a class="button button-dark" href="productos.php">Volver a productos</a></div><?php else: ?><span class="eyebrow">PEDIDO <?= e($order['numero']) ?></span><h1>Gracias por tu compra</h1><p>Estado: <strong><?= e(order_statuses()[$order['estado']]??$order['estado']) ?></strong></p><div class="summary"><?php foreach($items as $item): ?><div><span><?= e($item['nombre_producto']) ?> × <?= (int)$item['cantidad'] ?></span><strong><?= money((float)$item['total']) ?></strong></div><?php endforeach; ?><hr><div class="summary-total"><span>Total</span><strong><?= money((float)$order['total']) ?></strong></div></div><?php endif; ?></div></section><?php require 'includes/footer.php'; ?>

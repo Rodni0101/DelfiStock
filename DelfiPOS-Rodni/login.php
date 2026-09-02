@@ -9,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST" || !token_csrf_valido($_POST['csrf_tok
     exit();
 }
 
-$correo = trim((string) ($_POST["usuario"] ?? ""));
+$correo = strtolower(trim((string) ($_POST["usuario"] ?? "")));
 $contrasena = (string) ($_POST["contrasena"] ?? "");
 
 if ($correo === '' || $contrasena === '') {

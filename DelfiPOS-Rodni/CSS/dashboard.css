@@ -31,7 +31,10 @@ body {
 
 .sidebar {
     width: 250px;
+    height: 100vh;
     min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
 
     background-color: #172033;
 
@@ -83,6 +86,7 @@ body {
     flex-direction: column;
 
     gap: 5px;
+    flex: 1;
 }
 
 
@@ -371,10 +375,61 @@ body {
         width: calc(100% - 70px);
     }
 
+    .sidebar.menu-abierto {
+        width: 250px;
+        z-index: 30;
+        box-shadow: 12px 0 30px rgba(15, 23, 42, .22);
+    }
+
+    .sidebar.menu-abierto .logo span,
+    .sidebar.menu-abierto nav span,
+    .sidebar.menu-abierto .cerrar span {
+        display: inline;
+    }
+
+    .sidebar.menu-abierto nav .nav-disabled {
+        display: flex;
+    }
+
     .usuario > span {
         display: none;
     }
 
+}
+
+/* Sistema visual compartido DelfiPOS */
+:root {
+    --color-primary: #b42318;
+    --color-primary-dark: #8f1d15;
+    --color-secondary: #172033;
+    --color-background: #f5f7fb;
+    --color-surface: #ffffff;
+    --color-border: #e5e7eb;
+    --color-muted: #718096;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, .05);
+    --shadow-md: 0 12px 30px rgba(15, 23, 42, .08);
+}
+
+body { background: var(--color-background); }
+.barra-superior { box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 10; }
+.dashboard { max-width: 1600px; margin: 0 auto; }
+.tarjeta, .panel-dashboard, .grafico-card { border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); transition: transform .2s ease, box-shadow .2s ease; }
+.tarjeta:hover, .panel-dashboard:hover, .grafico-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.tarjeta p { color: var(--color-secondary); }
+.panel-dashboard table { width: 100%; border-collapse: collapse; }
+.panel-dashboard th { background: #f8fafc; color: #526071; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.panel-dashboard td, .panel-dashboard th { padding: 12px 14px; border-bottom: 1px solid #edf0f4; text-align: left; }
+.panel-dashboard tbody tr:hover { background: #fff8f7; }
+.cerrar { border: 0; }
+.cerrar button { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.sidebar nav { flex: 1; }
+.sidebar nav .nav-disabled { display: flex; align-items: center; gap: 14px; padding: 12px 14px; color: white; border-radius: 8px; font-size: 15px; opacity: .55; }
+.menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 700px) {
+    .dashboard { padding: 18px 14px; }
+    .graficos, .informacion-dashboard { grid-template-columns: 1fr; }
+    .panel-dashboard { overflow-x: auto; }
+    .panel-dashboard table { min-width: 520px; }
 }
 
 /* =========================================
@@ -1271,6 +1326,18 @@ body {
 .btn-exportar-dashboard:focus-visible {
     outline: 3px solid rgba(180, 35, 24, 0.25);
     outline-offset: 2px;
+}
+
+/* Gráficos: altura estable, legibilidad y adaptación a pantallas pequeñas. */
+.grafico-card { min-width: 0; background: var(--color-surface, #fff); }
+.grafico, .grafico-pago { position: relative; min-height: 280px; }
+.grafico canvas, .grafico-pago canvas { display: block; width: 100% !important; height: 100% !important; }
+.card-titulo h3 { margin: 0 0 16px; color: var(--color-text, #172033); }
+@media (max-width: 520px) {
+    .dashboard { padding: 16px 12px; }
+    .graficos { gap: 14px; }
+    .grafico-card { padding: 16px; }
+    .grafico, .grafico-pago { min-height: 230px; }
 }
 
 
